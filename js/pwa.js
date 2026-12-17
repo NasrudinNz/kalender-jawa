@@ -11,14 +11,27 @@ function isAppleMobile(){
   return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 }
 
-function showInstallButton(){
-  if(!isStandalone())installButton.hidden=false;
+function canShowInstallButton(){
+  return !isStandalone()&&(isAppleMobile()||(window.isSecureContext&&"serviceWorker" in navigator));
+}
+
+function updateInstallButton(){
+  installButton.hidden=!canShowInstallButton();
+}
+
+function showInstallHelp(){
+  if(isAppleMobile()){
+    installHelpText.textContent="Di Safari, ketuk tombol Bagikan, lalu pilih ‘Tambahkan ke Layar Utama’.";
+  }else{
+    installHelpText.textContent="Buka menu browser, lalu pilih ‘Instal aplikasi’ atau ‘Tambahkan ke layar utama’.";
+  }
+  installHelp.showModal();
 }
 
 window.addEventListener("beforeinstallprompt",event=>{
   event.preventDefault();
   installPrompt=event;
-  showInstallButton();
+  updateInstallButton();
 });
 
 window.addEventListener("appinstalled",()=>{
@@ -27,27 +40,28 @@ window.addEventListener("appinstalled",()=>{
 });
 
 installButton.addEventListener("click",async()=>{
-  if(installPrompt){
-    installPrompt.prompt();
-    const {outcome}=await installPrompt.userChoice;
-    if(outcome==="accepted")installButton.hidden=true;
-    installPrompt=null;
+  if(!installPrompt){
+    showInstallHelp();
     return;
   }
 
-  if(isAppleMobile()){
-    installHelpText.textContent="Di Safari, ketuk tombol Bagikan, lalu pilih ‘Tambahkan ke Layar Utama’.";
-  }else if(!window.isSecureContext||!("serviceWorker" in navigator)){
-    installHelpText.textContent="Agar bisa dipasang, buka aplikasi melalui HTTPS atau localhost di browser yang mendukung aplikasi web. Halaman file lokal tidak dapat dipasang.";
-  }else{
-    installHelpText.textContent="Buka menu browser, lalu pilih ‘Instal aplikasi’ atau ‘Tambahkan ke layar utama’.";
+  const prompt=installPrompt;
+  installPrompt=null;
+  updateInstallButton();
+
+  try{
+    await prompt.prompt();
+    const {outcome}=await prompt.userChoice;
+    if(outcome==="accepted")installButton.hidden=true;
+  }catch(error){
+    console.error("Prompt pemasangan aplikasi gagal:",error);
+    showInstallHelp();
   }
-  installHelp.showModal();
 });
 
 document.getElementById("install-help-close").addEventListener("click",()=>installHelp.close());
 
-showInstallButton();
+updateInstallButton();
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(error=>console.warn("Service worker gagal didaftarkan:",error)));
 }

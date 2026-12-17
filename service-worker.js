@@ -1,5 +1,5 @@
 const CACHE_PREFIX="kalender-jawa-";
-const CACHE_NAME="kalender-jawa-shell-v3";
+const CACHE_NAME="kalender-jawa-shell-v4";
 const APP_SHELL=[
   "./index.html",
   "./css/style.css",

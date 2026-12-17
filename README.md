@@ -5,7 +5,7 @@ Aplikasi standalone HTML/CSS/JavaScript. Tidak membutuhkan backend atau database
 ## Menjalankan
 1. Ekstrak folder.
 2. Sajikan folder melalui HTTPS atau `localhost`, lalu buka dengan browser modern. Instalasi aplikasi dan service worker tidak tersedia saat halaman dibuka langsung sebagai `file://`.
-3. Pilih tombol pasang aplikasi di halaman atau opsi instalasi dari menu browser. Di iPhone/iPad, buka menu Bagikan di Safari lalu pilih Tambahkan ke Layar Utama.
+3. Pada HTTPS atau localhost, pilih tombol pasang aplikasi jika tersedia. Browser yang mendukung prompt instalasi akan menampilkan dialog pemasangan; browser lain memberi petunjuk menu. Di iPhone/iPad, buka menu Bagikan di Safari lalu pilih Tambahkan ke Layar Utama. Tombol tidak ditampilkan jika halaman dibuka melalui `file://` atau aplikasi sudah terpasang.
 4. Koneksi internet diperlukan saat pertama kali memuat pustaka JavaScript dari CDN. Shell halaman dan aset lokal akan tersedia dari cache setelah kunjungan awal.
 
 ## Struktur

@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Kalender Jawa Digital",
+  "short_name": "Kalender Jawa",
+  "description": "Kalender Masehi, weton, dan penanggalan Jawa.",
+  "lang": "id-ID",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#F5F5F0",
+  "theme_color": "#F5F5F0",
+  "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

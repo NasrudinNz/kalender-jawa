@@ -4,13 +4,15 @@ Aplikasi standalone HTML/CSS/JavaScript. Tidak membutuhkan backend atau database
 
 ## Menjalankan
 1. Ekstrak folder.
-2. Buka `index.html` dengan browser modern.
-3. Koneksi internet diperlukan saat pertama kali memuat pustaka JavaScript dari CDN.
+2. Sajikan folder melalui HTTPS atau `localhost`, lalu buka dengan browser modern. Instalasi aplikasi dan service worker tidak tersedia saat halaman dibuka langsung sebagai `file://`.
+3. Pilih tombol pasang aplikasi di halaman atau opsi instalasi dari menu browser. Di iPhone/iPad, buka menu Bagikan di Safari lalu pilih Tambahkan ke Layar Utama.
+4. Koneksi internet diperlukan saat pertama kali memuat pustaka JavaScript dari CDN. Shell halaman dan aset lokal akan tersedia dari cache setelah kunjungan awal.
 
 ## Struktur
 - `index.html` — halaman aplikasi dan navigasi.
 - `css/style.css` — desain responsif.
 - `js/app.js` — logika kalender, weton, neptu, konversi tabular, dan kecocokan.
+- `manifest.webmanifest`, `service-worker.js`, `js/pwa.js`, dan `icons/app-icon.svg` — metadata aplikasi, cache shell, alur instalasi, dan ikon.
 
 ## Status akurasi (penting)
 Build ini adalah prototipe fungsional, bukan kalender final yang sudah tervalidasi penuh.

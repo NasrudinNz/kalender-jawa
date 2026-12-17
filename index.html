@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#F5F5F0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kalender Jawa">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/app-icon.svg">
   <title>Kalender Jawa Digital</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -25,7 +31,7 @@
   <main class="main">
     <header class="topbar">
       <div><div class="eyebrow" id="eyebrow">PENANGGALAN NUSANTARA</div><h1 id="page-title">Kalender</h1></div>
-      <div class="top-actions"><button class="today-btn" id="today-btn">Hari ini</button><div class="avatar">KJ</div></div>
+      <div class="top-actions"><button class="install-btn" id="install-app" type="button" aria-label="Pasang aplikasi" title="Pasang aplikasi" hidden>↓ <span>Pasang aplikasi</span></button><button class="today-btn" id="today-btn">Hari ini</button><div class="avatar">KJ</div></div>
     </header>
 
     <section class="view active" id="view-calendar">
@@ -86,8 +92,15 @@
     <footer>Kalender Jawa Digital <span>•</span> Dibuat untuk pelestarian pengetahuan penanggalan Jawa</footer>
   </main>
 </div>
+<dialog class="install-help" id="install-help" aria-labelledby="install-help-title">
+  <div class="install-help-mark">ꦗ</div>
+  <h2 id="install-help-title">Pasang Kalender Jawa</h2>
+  <p id="install-help-text">Tambahkan aplikasi ke layar utama untuk membuka kalender seperti aplikasi biasa.</p>
+  <button class="primary-btn full" id="install-help-close" type="button">Mengerti</button>
+</dialog>
 <script src="https://unpkg.com/@kalenderjawa/pustaka/dist/kalenderjawa.browser.min.js"></script>
 <script src="https://unpkg.com/@kalenderjawa/petungan@2"></script>
 <script src="js/app.js"></script>
+<script src="js/pwa.js"></script>
 </body>
 </html>

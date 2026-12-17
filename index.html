@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F5F5F0">
+  <title>Kalender Jawa Digital</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">ꦗ</div><div><b>Kalender Jawa</b><small>Digital • Penanggalan</small></div></div>
+    <nav>
+      <button class="nav-item active" data-view="calendar"><span class="nav-icon">▦</span><span>Kalender</span></button>
+      <button class="nav-item" data-view="weton"><span class="nav-icon">✧</span><span>Cek Weton</span></button>
+      <button class="nav-item" data-view="convert"><span class="nav-icon">⇄</span><span>Konversi</span></button>
+      <button class="nav-item" data-view="match"><span class="nav-icon">♡</span><span>Kecocokan</span></button>
+      <button class="nav-item" data-view="events"><span class="nav-icon">✺</span><span>Tradisi</span></button>
+    </nav>
+    <div class="sidebar-note"><span class="dot"></span> Mesin kalender lokal<br><small>Perlu koneksi saat memuat pustaka CDN.</small></div>
+    <div class="sidebar-foot">Versi awal 0.1.0</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow" id="eyebrow">PENANGGALAN NUSANTARA</div><h1 id="page-title">Kalender</h1></div>
+      <div class="top-actions"><button class="today-btn" id="today-btn">Hari ini</button><div class="avatar">KJ</div></div>
+    </header>
+
+    <section class="view active" id="view-calendar">
+      <div class="hero">
+        <div><div class="eyebrow light">HARI INI • MASEHI & JAWA</div><div class="hero-date" id="hero-greg">—</div><div class="hero-jawa" id="hero-jawa">Memuat penanggalan…</div><div class="hero-meta" id="hero-meta">Hari • Pasaran • Neptu</div></div>
+        <div class="moon">☾</div>
+      </div>
+      <div class="calendar-layout">
+        <section class="panel calendar-panel">
+          <div class="panel-head"><div><div class="eyebrow">KALENDER BULANAN</div><h2 id="month-label">—</h2></div>
+            <div class="month-actions"><button id="prev-month" aria-label="Bulan sebelumnya">‹</button><button id="next-month" aria-label="Bulan berikutnya">›</button></div>
+          </div>
+          <div class="weekday-grid"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
+          <div class="days-grid" id="calendar-grid"></div>
+          <div class="legend"><span><i class="legend-today"></i> Hari ini</span><span><i class="legend-selected"></i> Dipilih</span><span><i class="legend-event"></i> Hari penting</span></div>
+        </section>
+        <aside class="panel detail-panel">
+          <div class="eyebrow">DETAIL TANGGAL</div><h2 id="detail-greg">Pilih tanggal</h2><div class="detail-jawa" id="detail-jawa">—</div>
+          <div class="detail-stats">
+            <div><small>Weton</small><b id="detail-weton">—</b></div>
+            <div><small>Neptu</small><b id="detail-neptu">—</b></div>
+            <div><small>Tahun Jawa</small><b id="detail-year">—</b></div>
+            <div><small>Hijriah (tabular)</small><b id="detail-hijri">—</b></div>
+          </div>
+          <div class="event-box"><span>✺</span><div><b id="detail-event">Tidak ada penanda hari khusus</b><small>Hari penting yang tersedia di kalender</small></div></div>
+          <button class="outline-btn full" id="detail-to-weton">Lihat detail weton →</button>
+        </aside>
+      </div>
+      <div class="notice"><b>Catatan metode:</b> Weton dan neptu dihitung dari siklus hari/pasaran. Konversi Jawa pada build awal memakai pendekatan kalender lunar dan harus divalidasi terhadap kalender rujukan sebelum dipakai untuk keputusan adat. Hijriah ditampilkan sebagai kalender tabular, bukan penetapan resmi Kemenag.</div>
+    </section>
+
+    <section class="view" id="view-weton">
+      <div class="intro"><div class="eyebrow">KALKULATOR TRADISIONAL</div><h2>Cek weton kelahiran</h2><p>Masukkan tanggal lahir untuk melihat hari, pasaran, dan nilai neptu.</p></div>
+      <div class="panel form-panel"><label for="birth-date">Tanggal lahir</label><div class="input-row"><input type="date" id="birth-date"><button class="primary-btn" id="calc-weton">Hitung weton</button></div>
+        <div class="result-card hidden" id="weton-result"><div class="result-label">WETON KELAHIRAN</div><h2 id="weton-title">—</h2><div class="big-number" id="weton-number">—</div><p id="weton-explain">Neptu adalah penjumlahan nilai hari dan pasaran.</p><div class="result-grid"><div><small>Nilai hari</small><b id="day-value">—</b></div><div><small>Nilai pasaran</small><b id="market-value">—</b></div><div><small>Wuku</small><b id="wuku-value">Belum tervalidasi</b></div><div><small>Tahun Jawa</small><b id="jyear-value">—</b></div></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-convert">
+      <div class="intro"><div class="eyebrow">KONVERSI PENANGGALAN</div><h2>Masehi, Jawa & Hijriah</h2><p>Pilih tanggal Masehi untuk melihat padanan kalender lainnya.</p></div>
+      <div class="panel form-panel"><label for="convert-date">Tanggal Masehi</label><div class="input-row"><input type="date" id="convert-date"><button class="primary-btn" id="convert-btn">Konversi</button></div><div class="conversion-list" id="conversion-result"><div><small>Masehi</small><b>—</b></div><div><small>Jawa</small><b>—</b></div><div><small>Hijriah tabular</small><b>—</b></div><div><small>Weton</small><b>—</b></div></div></div>
+    </section>
+
+    <section class="view" id="view-match">
+      <div class="intro"><div class="eyebrow">PETUNGAN WETON</div><h2>Kecocokan dua weton</h2><p>Perhitungan tradisional berbasis jumlah neptu. Hasil merupakan bagian dari tradisi budaya, bukan ukuran ilmiah hubungan.</p></div>
+      <div class="match-grid">
+        <div class="panel form-panel"><label for="date-one">Tanggal lahir pertama</label><input type="date" id="date-one"><label for="date-two">Tanggal lahir kedua</label><input type="date" id="date-two"><button class="primary-btn full" id="match-btn">Hitung kecocokan</button></div>
+        <div class="panel match-result" id="match-result"><div class="eyebrow">HASIL PETUNGAN</div><div class="match-score" id="match-score">—</div><h2 id="match-title">Masukkan dua tanggal</h2><p id="match-desc">Hasil perhitungan neptu akan ditampilkan di sini.</p><small id="match-method">Metode: jumlah neptu kedua weton.</small></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-events">
+      <div class="intro"><div class="eyebrow">TRADISI & PENANDA</div><h2>Hari penting Jawa</h2><p>Daftar penanda budaya yang dapat dilengkapi sesuai tradisi daerah.</p></div>
+      <div class="event-list" id="event-list"></div>
+      <div class="notice">Tanggal peringatan seperti Grebeg, Sekaten, dan tradisi lokal dapat berbeda menurut daerah dan kalender penyelenggara. Daftar ini tidak menganggap semua tradisi memiliki tanggal universal.</div>
+    </section>
+
+    <footer>Kalender Jawa Digital <span>•</span> Dibuat untuk pelestarian pengetahuan penanggalan Jawa</footer>
+  </main>
+</div>
+<script src="https://unpkg.com/@kalenderjawa/pustaka/dist/kalenderjawa.browser.min.js"></script>
+<script src="https://unpkg.com/@kalenderjawa/petungan@2"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

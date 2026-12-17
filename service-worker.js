@@ -1,5 +1,5 @@
 const CACHE_PREFIX="kalender-jawa-";
-const CACHE_NAME="kalender-jawa-shell-v4";
+const CACHE_NAME="kalender-jawa-shell-v5";
 const APP_SHELL=[
   "./index.html",
   "./css/style.css",
@@ -26,6 +26,7 @@ self.addEventListener("fetch",event=>{
   const request=event.request;
   const url=new URL(request.url);
   if(request.method!=="GET"||url.origin!==self.location.origin)return;
+  if(url.pathname.endsWith("/api/hijriah.php"))return;
 
   if(request.mode==="navigate"){
     event.respondWith(fetch(request).then(response=>{

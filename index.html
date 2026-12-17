@@ -56,7 +56,7 @@
             <div><small>Weton</small><b id="detail-weton">—</b></div>
             <div><small>Neptu</small><b id="detail-neptu">—</b></div>
             <div><small>Tahun Jawa</small><b id="detail-year">—</b></div>
-            <div><small>Hijriah (tabular)</small><b id="detail-hijri">—</b></div>
+            <div><small id="detail-hijri-label">Hijriah Indonesia (Kemenag)</small><b id="detail-hijri">Memuat data…</b><a class="hijri-source" id="detail-hijri-source" href="https://sihat.kemenag.go.id/kalender-hijriah" target="_blank" rel="noopener noreferrer">Sumber: SIHAT Kemenag</a></div>
           </div>
           <div class="event-box"><span>✺</span><div><b id="detail-event">Tidak ada penanda hari khusus</b><small>Hari penting yang tersedia di kalender</small></div></div>
           <button class="outline-btn full" id="detail-to-weton">Lihat detail weton →</button>
@@ -74,7 +74,7 @@
 
     <section class="view" id="view-convert">
       <div class="intro"><div class="eyebrow">KONVERSI PENANGGALAN</div><h2>Masehi, Jawa & Hijriah</h2><p>Pilih tanggal Masehi untuk melihat padanan kalender lainnya.</p></div>
-      <div class="panel form-panel"><label for="convert-date">Tanggal Masehi</label><div class="input-row"><input type="date" id="convert-date"><button class="primary-btn" id="convert-btn">Konversi</button></div><div class="conversion-list" id="conversion-result"><div><small>Masehi</small><b>—</b></div><div><small>Jawa</small><b>—</b></div><div><small>Hijriah tabular</small><b>—</b></div><div><small>Weton</small><b>—</b></div></div></div>
+      <div class="panel form-panel"><label for="convert-date">Tanggal Masehi</label><div class="input-row"><input type="date" id="convert-date"><button class="primary-btn" id="convert-btn">Konversi</button></div><div class="conversion-list" id="conversion-result"><div><small>Masehi</small><b id="conversion-greg">—</b></div><div><small>Jawa (perkiraan)</small><b id="conversion-jawa">—</b></div><div><small id="conversion-hijri-label">Hijriah Indonesia (Kemenag)</small><b id="conversion-hijri">Memuat data…</b><a class="hijri-source" id="conversion-hijri-source" href="https://sihat.kemenag.go.id/kalender-hijriah" target="_blank" rel="noopener noreferrer">Sumber: SIHAT Kemenag</a></div><div><small>Weton</small><b id="conversion-weton">—</b></div></div></div>
     </section>
 
     <section class="view" id="view-match">
@@ -102,7 +102,7 @@
 </dialog>
 <script src="https://unpkg.com/@kalenderjawa/pustaka/dist/kalenderjawa.browser.min.js"></script>
 <script src="https://unpkg.com/@kalenderjawa/petungan@2"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/app.js?v=4"></script>
 <script src="js/pwa.js?v=4"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@ Aplikasi standalone HTML/CSS/JavaScript. Tidak membutuhkan backend atau database
 - `index.html` — halaman aplikasi dan navigasi.
 - `css/style.css` — desain responsif.
 - `js/app.js` — logika kalender, weton, neptu, konversi tabular, dan kecocokan.
-- `manifest.webmanifest`, `service-worker.js`, `js/pwa.js`, dan `icons/app-icon.svg` — metadata aplikasi, cache shell, alur instalasi, dan ikon.
+- `manifest.webmanifest`, `service-worker.js`, `js/pwa.js`, dan ikon PNG 180/192/512 — metadata aplikasi, cache shell, alur instalasi, dan ikon.
 
 ## Status akurasi (penting)
 Build ini adalah prototipe fungsional, bukan kalender final yang sudah tervalidasi penuh.

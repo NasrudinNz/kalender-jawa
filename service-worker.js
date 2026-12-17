@@ -1,12 +1,15 @@
-const CACHE_NAME="kalender-jawa-shell-v1";
+const CACHE_PREFIX="kalender-jawa-";
+const CACHE_NAME="kalender-jawa-shell-v2";
 const APP_SHELL=[
-  "./",
   "./index.html",
   "./css/style.css",
   "./js/app.js",
   "./js/pwa.js",
   "./manifest.webmanifest",
-  "./icons/app-icon.svg"
+  "./icons/app-icon.svg",
+  "./icons/app-180.png",
+  "./icons/app-192.png",
+  "./icons/app-512.png"
 ];
 
 self.addEventListener("install",event=>{
@@ -15,7 +18,7 @@ self.addEventListener("install",event=>{
 });
 
 self.addEventListener("activate",event=>{
-  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))));
+  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(CACHE_PREFIX)&&key!==CACHE_NAME).map(key=>caches.delete(key)))));
   self.clients.claim();
 });
 
@@ -26,18 +29,20 @@ self.addEventListener("fetch",event=>{
 
   if(request.mode==="navigate"){
     event.respondWith(fetch(request).then(response=>{
-      const copy=response.clone();
-      caches.open(CACHE_NAME).then(cache=>cache.put("./index.html",copy));
+      if(response.ok){
+        const copy=response.clone();
+        caches.open(CACHE_NAME).then(cache=>cache.put("./index.html",copy));
+      }
       return response;
-    }).catch(()=>caches.match("./index.html")));
+    }).catch(()=>caches.open(CACHE_NAME).then(cache=>cache.match("./index.html"))));
     return;
   }
 
-  event.respondWith(caches.match(request).then(cached=>cached||fetch(request).then(response=>{
+  event.respondWith(caches.open(CACHE_NAME).then(cache=>cache.match(request).then(cached=>cached||fetch(request).then(response=>{
     if(response.ok){
       const copy=response.clone();
-      caches.open(CACHE_NAME).then(cache=>cache.put(request,copy));
+      cache.put(request,copy);
     }
     return response;
-  })));
+  }))));
 });

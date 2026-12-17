@@ -1,5 +1,5 @@
 const CACHE_PREFIX="kalender-jawa-";
-const CACHE_NAME="kalender-jawa-shell-v2";
+const CACHE_NAME="kalender-jawa-shell-v3";
 const APP_SHELL=[
   "./index.html",
   "./css/style.css",
@@ -38,11 +38,15 @@ self.addEventListener("fetch",event=>{
     return;
   }
 
-  event.respondWith(caches.open(CACHE_NAME).then(cache=>cache.match(request).then(cached=>cached||fetch(request).then(response=>{
-    if(response.ok){
-      const copy=response.clone();
-      cache.put(request,copy);
+  event.respondWith(caches.open(CACHE_NAME).then(async cache=>{
+    try{
+      const response=await fetch(request);
+      if(response.ok)await cache.put(request,response.clone());
+      return response;
+    }catch(error){
+      const cached=await cache.match(request,{ignoreSearch:true});
+      if(cached)return cached;
+      throw error;
     }
-    return response;
-  }))));
+  }));
 });

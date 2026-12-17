@@ -11,7 +11,7 @@
   <link rel="icon" href="icons/app-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/app-180.png">
   <title>Kalender Jawa Digital</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <div class="app-shell">
@@ -29,16 +29,18 @@
   </aside>
 
   <main class="main">
-    <header class="topbar">
-      <div><div class="eyebrow" id="eyebrow">PENANGGALAN NUSANTARA</div><h1 id="page-title">Kalender</h1></div>
-      <div class="top-actions"><button class="install-btn" id="install-app" type="button" aria-label="Pasang aplikasi" title="Pasang aplikasi" hidden>↓ <span>Pasang aplikasi</span></button><button class="today-btn" id="today-btn">Hari ini</button><div class="avatar">KJ</div></div>
+    <header class="topbar calendar-topbar" id="topbar">
+      <div class="topbar-head">
+        <div class="topbar-title"><div class="eyebrow" id="eyebrow">PENANGGALAN NUSANTARA</div><h1 id="page-title">Kalender</h1></div>
+        <div class="top-actions"><button class="install-btn" id="install-app" type="button" aria-label="Pasang aplikasi" title="Pasang aplikasi" hidden>↓ <span>Pasang aplikasi</span></button><button class="today-btn" id="today-btn">Hari ini</button><div class="avatar">KJ</div></div>
+      </div>
+      <div class="topbar-summary" id="topbar-summary" aria-label="Ringkasan hari ini">
+        <div class="summary-left"><span class="summary-weekday" id="summary-weekday">—</span><span class="summary-date" id="summary-date">—</span></div>
+        <div class="summary-right"><b class="summary-weton" id="summary-weton">—</b><span class="summary-meta" id="summary-meta">—</span></div>
+      </div>
     </header>
 
     <section class="view active" id="view-calendar">
-      <div class="hero" aria-label="Ringkasan hari ini">
-        <div class="hero-column hero-left"><div class="hero-weekday eyebrow light" id="hero-weekday">—</div><div class="hero-date" id="hero-date">—</div></div>
-        <div class="hero-column hero-right"><div class="hero-jawa" id="hero-jawa">Memuat penanggalan…</div><div class="hero-meta" id="hero-meta">Neptu —</div></div>
-      </div>
       <div class="calendar-layout">
         <section class="panel calendar-panel">
           <div class="panel-head"><div><div class="eyebrow">KALENDER BULANAN</div><h2 id="month-label">—</h2></div>
@@ -100,7 +102,7 @@
 </dialog>
 <script src="https://unpkg.com/@kalenderjawa/pustaka/dist/kalenderjawa.browser.min.js"></script>
 <script src="https://unpkg.com/@kalenderjawa/petungan@2"></script>
-<script src="js/app.js"></script>
-<script src="js/pwa.js"></script>
+<script src="js/app.js?v=3"></script>
+<script src="js/pwa.js?v=3"></script>
 </body>
 </html>
